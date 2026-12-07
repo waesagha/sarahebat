@@ -1,0 +1,114 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY RESUME | SARAH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="bubble-home">
+
+        <header class="bubble-header">
+            <h2></h2>
+            <p>MY PERSONAL PORTFOLIO</p>
+        </header>
+
+        <div class="welcome-text">
+            <p class="welcome-small">WELCOME TO MY SPACE</p>
+            <h1>Hello, I'm Sarah!</h1>
+            <p>Information Management Student</p>
+	    <div class="home-clock">
+            <p class="clock-label">CURRENT TIME · MALAYSIA</p>
+    	    <div id="digital-clock">00:00:00</div>
+    	    <p id="clock-date"></p>
+
+        </div>
+
+        <div class="bubble-stage">
+
+            <!-- PROFILE PICTURE -->
+            <div class="profile-picture">
+                <img src="sara2.jpg" alt="Sarah's Profile Picture">
+            </div>
+
+            <!-- BUBBLE NAVIGATION -->
+            <nav class="bubble-navigation">
+
+	    <a href="aboutme.html" class="bubble bubble-1">
+                    ABOUT ME
+	    </a>
+
+                <a href="qualifications.html" class="bubble bubble-2">
+                    QUALIFICATIONS
+                </a>
+
+                <a href="mywork.html" class="bubble bubble-3">
+                    MY WORK
+                </a>
+
+                <a href="casestudy.html" class="bubble bubble-4">
+                    CASE STUDY
+                </a>
+
+                <a href="gallery.html" class="bubble bubble-5">
+                    GALLERY
+                </a>
+
+                <a href="contact.html" class="bubble bubble-6">
+                    CONTACT
+                </a>
+
+                <a href="skills.html" class="bubble bubble-7">
+                    SKILLS
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="bottom-text">
+            <h3>Creating memories, building experiences.</h3>
+            <p>Explore my journey, creativity and achievements ♡</p>
+        </div>
+
+        <footer class="bubble-footer">
+            <p>© 2026 SARA. ALL RIGHTS RESERVED.</p>
+        </footer>
+
+    </section>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    const malaysiaTime = new Date(
+        now.toLocaleString("en-US", {
+            timeZone: "Asia/Kuala_Lumpur"
+        })
+    );
+
+    const hours = String(malaysiaTime.getHours()).padStart(2, "0");
+    const minutes = String(malaysiaTime.getMinutes()).padStart(2, "0");
+    const seconds = String(malaysiaTime.getSeconds()).padStart(2, "0");
+
+    document.getElementById("digital-clock").textContent =
+        hours + ":" + minutes + ":" + seconds;
+
+    const date = malaysiaTime.toLocaleDateString("en-MY", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    document.getElementById("clock-date").textContent = date;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
